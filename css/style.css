@@ -9114,3 +9114,369 @@ a {
   justify-content: center;
   min-height: auto;
 }
+
+/* ---------------------------- */
+/* Cidadão Digital - Split Layout */
+/* ---------------------------- */
+.feature-visual {
+  position: relative;
+  height: 400px;
+  background-color: var(--background-color);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.feature-visual:hover {
+  transform: translateY(-5px);
+}
+
+.feature-visual.participacao {
+  background: linear-gradient(135deg, #e8f0fe 0%, #fff 100%);
+}
+
+.feature-visual.tutoriais {
+  background: linear-gradient(135deg, #fef3c7 0%, #fff 100%);
+}
+
+.feature-icon-main {
+  font-size: 8rem;
+  opacity: 0.1;
+  color: var(--accent-color);
+  position: absolute;
+  z-index: 1;
+}
+
+.visual-circle {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(32, 86, 139, 0.05);
+  z-index: 0;
+}
+
+.visual-bg-blob {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.floating-badge {
+  position: absolute;
+  background: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 2;
+  animation: floatPulse 4s ease-in-out infinite;
+}
+
+.floating-badge i {
+  color: var(--accent-color);
+}
+
+.floating-badge.badge-1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-badge.badge-2 {
+  bottom: 25%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.floating-player {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  box-shadow: 0 15px 35px rgba(32, 86, 139, 0.3);
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feature-visual:hover .floating-player {
+  transform: scale(1.1);
+}
+
+.feature-tag {
+  color: var(--accent-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  background: rgba(32, 86, 139, 0.1);
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.seamless-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.seamless-item:hover {
+  background: white;
+  border-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(5px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  color: var(--accent-color);
+}
+
+.seamless-item .icon-box {
+  width: 48px;
+  height: 48px;
+  background: var(--background-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  font-size: 1.2rem;
+  transition: background 0.3s;
+}
+
+.seamless-item:hover .icon-box {
+  background: var(--accent-color);
+  color: white;
+}
+
+.tutorial-strip-item {
+  position: relative;
+  width: 140px;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+  flex: 1;
+  min-width: 120px;
+}
+
+.tutorial-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.tutorial-strip-item:hover img {
+  transform: scale(1.1);
+}
+
+.tutorial-strip-item span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.play-overlay i {
+  color: white;
+  font-size: 2rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.tutorial-strip-item:hover .play-overlay {
+  opacity: 1;
+}
+
+.btn-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+
+.btn-link-arrow:hover {
+  gap: 12px;
+  color: var(--accent-hover);
+}
+
+/* ---------------------------- */
+/* Parceiros Text Only */
+/* ---------------------------- */
+.partner-text-item {
+  color: var(--color-2);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background-color: var(--background-color);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+}
+
+.partner-text-item:hover {
+  background-color: white;
+  color: var(--accent-color);
+  border-color: rgba(32, 86, 139, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------------------------- */
+/* Awards Section */
+/* ---------------------------- */
+/* ---------------------------- */
+/* Awards Carousel */
+/* ---------------------------- */
+.awards-carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 20px 0;
+  width: 100%;
+}
+
+.awards-carousel-wrapper::before,
+.awards-carousel-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.awards-carousel-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--background-color), transparent);
+}
+
+.awards-carousel-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--background-color), transparent);
+}
+
+.awards-track {
+  display: flex;
+  width: max-content;
+  animation: scrollAwards 40s linear infinite;
+  gap: 0;
+  /* Gaps handled by sets */
+}
+
+.awards-set {
+  display: flex;
+  gap: 40px;
+  padding-right: 40px;
+  /* Ensures visual gap matches actual gap between sets */
+}
+
+.awards-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollAwards {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.award-item {
+  flex: 0 0 auto;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+}
+
+.award-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.award-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  /* Simula transparência removendo o fundo branco */
+  mix-blend-mode: multiply;
+  filter: contrast(1.1);
+}
+
+.award-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-color);
+}
+
+.award-desc {
+  font-size: 0.85rem;
+  color: var(--color-2);
+  margin: 0;
+}
+
+/* ---------------------------- */
+/* WhatsApp Section */
+/* ---------------------------- */
+.social-card-header.whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: white;
+}
+
+.social-card-header.whatsapp i {
+  color: white;
+}
